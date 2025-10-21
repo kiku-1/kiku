@@ -1,0 +1,42 @@
+name = "ip-info-geo-api"
+main = "index.js"
+compatibility_date = "2024-01-01"
+workers_dev = true
+
+# KV Namespaces for caching and analytics
+kv_namespaces = [
+  { binding = "CACHE_KV", id = "your-cache-kv-namespace-id", preview_id = "your-cache-preview-id" },
+  { binding = "STATS_KV", id = "your-stats-kv-namespace-id", preview_id = "your-stats-preview-id" }
+]
+
+# Environment variables (optional)
+[vars]
+ENVIRONMENT = "production"
+
+# Deployment configuration
+[build]
+command = ""
+
+# Route configuration (uncomment and modify for custom domain)
+# routes = [
+#   { pattern = "api.yourdomain.com/*", zone_name = "yourdomain.com" }
+# ]
+
+# Limits and observability
+[observability]
+enabled = true
+
+# Usage model (bundled is free tier)
+usage_model = "bundled"
+
+# Instructions:
+# 1. Install Wrangler: npm install -g wrangler
+# 2. Login: wrangler login
+# 3. Create KV namespaces:
+#    wrangler kv:namespace create "CACHE_KV"
+#    wrangler kv:namespace create "STATS_KV"
+#    wrangler kv:namespace create "CACHE_KV" --preview
+#    wrangler kv:namespace create "STATS_KV" --preview
+# 4. Copy the IDs from the output and update the kv_namespaces section above
+# 5. Deploy: wrangler deploy
+# 6. Your API will be live at: https://ip-info-geo-api.YOUR_SUBDOMAIN.workers.dev
